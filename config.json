@@ -1,10 +1,10 @@
 {
   "tiers": [
-    { "label": "Supporter", "role": "Supporter" }
+    { "label": "Supporter3", "role": "Supporter3" },
+    { "label": "Supporter2", "role": "Supporter2" },
+    { "label": "Supporter1", "role": "Supporter1" }
   ],
   "tier_title": "[{label}]",
   "max_name_length": 32,
-  "manual": {
-    "Supporter": []
-  }
+  "manual": {}
 }
