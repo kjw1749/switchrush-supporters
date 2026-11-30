@@ -66,6 +66,38 @@ def fetch_members(guild_id, token):
         after = page[-1]["user"]["id"]
 
 
+def resolve_guild(token):
+    """서버 ID: 비밀 값 DISCORD_GUILD_ID 가 있으면 그것 · 없으면 봇이 들어간 서버가 하나일 때 그 서버."""
+    gid = os.environ.get("DISCORD_GUILD_ID", "").strip()
+    if gid:
+        return gid
+    guilds = api_get("/users/@me/guilds", token)
+    if len(guilds) == 1:
+        return guilds[0]["id"]
+    if not guilds:
+        sys.exit("봇이 아무 서버에도 없다 — 봇 초대 주소로 서버에 초대한다")
+    sys.exit("봇이 서버 여럿에 있다 — 비밀 값 DISCORD_GUILD_ID 에 쓸 서버 ID 를 넣는다: "
+             + ", ".join("%s (%s)" % (g.get("name"), g.get("id")) for g in guilds))
+
+
+def resolve_roles(tiers, roles):
+    """등급마다 역할 ID: role_id (숫자) 가 있으면 그것 · 없으면 role (역할 이름) 으로 서버 역할에서 찾는다."""
+    by_name = {}
+    for r in roles:
+        by_name.setdefault(r.get("name", ""), r.get("id"))
+        by_name.setdefault(r.get("name", "").casefold(), r.get("id"))
+    for tier in tiers:
+        rid = str(tier.get("role_id", "")).strip()
+        if rid and rid.strip("0"):
+            tier["_rid"] = rid
+            continue
+        name = tier.get("role", "")
+        rid = by_name.get(name) or by_name.get(name.casefold())
+        if not rid:
+            sys.exit("서버에 '%s' 역할이 없다 — 있는 역할: %s" % (name, ", ".join(r.get("name", "") for r in roles)))
+        tier["_rid"] = str(rid)
+
+
 def clean_name(name, max_len):
     name = "".join(ch for ch in (name or "") if not unicodedata.category(ch).startswith("C"))   # 줄바꿈 · 제어 글자 뺌
     name = " ".join(name.split())
@@ -83,7 +115,7 @@ def build_text(members, cfg):
             continue
         roles = set(str(r) for r in (m.get("roles") or []))
         for i, tier in enumerate(tiers):
-            if str(tier.get("role_id", "")) not in roles:
+            if str(tier.get("_rid", tier.get("role_id", ""))) not in roles:
                 continue
             uid = user.get("id")
             if uid in seen:
@@ -124,22 +156,26 @@ def main():
     with open(a.config, encoding="utf-8") as f:
         cfg = json.load(f)
     if not cfg.get("tiers"):
-        sys.exit("config.json: tiers 가 비었다 (등급 이름 · 디스코드 역할 ID)")
+        sys.exit("config.json: tiers 가 비었다 (등급 이름 · 디스코드 역할 이름 또는 ID)")
 
     if a.mock:
         with open(a.mock, encoding="utf-8") as f:
-            members = json.load(f)
+            data = json.load(f)
+        members = data.get("members", []) if isinstance(data, dict) else data
+        roles = data.get("roles", []) if isinstance(data, dict) else []
     else:
         token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
-        guild = os.environ.get("DISCORD_GUILD_ID", "").strip()
-        if not token or not guild:
+        if not token:
             # 비밀 값을 넣기 전 (처음 설치) = 실패 메일이 매시 가지 않게 경고만 남기고 지금 목록을 그대로 둔다
-            print("::warning::DISCORD_BOT_TOKEN / DISCORD_GUILD_ID not set (Settings -> Secrets and variables -> Actions) - list unchanged")
+            print("::warning::DISCORD_BOT_TOKEN not set (Settings -> Secrets and variables -> Actions) - list unchanged")
             if not os.path.exists(a.out):
                 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
                 open(a.out, "w", encoding="utf-8").close()
             return
+        guild = resolve_guild(token)
+        roles = api_get("/guilds/%s/roles" % guild, token)
         members = fetch_members(guild, token)
+    resolve_roles(cfg["tiers"], roles)
 
     text = build_text(members, cfg)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
