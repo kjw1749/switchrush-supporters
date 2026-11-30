@@ -1,0 +1,11 @@
+{
+  "tiers": [
+    { "label": "Legend", "role_id": "000000000000000000" },
+    { "label": "Supporter", "role_id": "000000000000000000" }
+  ],
+  "tier_title": "[{label}]",
+  "max_name_length": 32,
+  "manual": {
+    "Supporter": []
+  }
+}
