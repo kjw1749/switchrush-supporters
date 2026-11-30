@@ -133,7 +133,12 @@ def main():
         token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
         guild = os.environ.get("DISCORD_GUILD_ID", "").strip()
         if not token or not guild:
-            sys.exit("DISCORD_BOT_TOKEN · DISCORD_GUILD_ID 가 없다 (저장소 Settings → Secrets and variables → Actions)")
+            # 비밀 값을 넣기 전 (처음 설치) = 실패 메일이 매시 가지 않게 경고만 남기고 지금 목록을 그대로 둔다
+            print("::warning::DISCORD_BOT_TOKEN / DISCORD_GUILD_ID not set (Settings -> Secrets and variables -> Actions) - list unchanged")
+            if not os.path.exists(a.out):
+                os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+                open(a.out, "w", encoding="utf-8").close()
+            return
         members = fetch_members(guild, token)
 
     text = build_text(members, cfg)
