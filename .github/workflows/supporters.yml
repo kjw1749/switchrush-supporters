@@ -2,7 +2,7 @@ name: Update supporters
 
 on:
   schedule:
-    - cron: "7 * * * *"   # 매시 7 분 (UTC) — GitHub 사정으로 몇 분 늦을 수 있다
+    - cron: "7,22,37,52 * * * *"   # 15 분마다 (UTC) — GitHub 이 예약을 자주 건너뛰어 (12-02 — 이틀에 두 번) 기회를 늘림 · 확실한 깨우기 = 바깥 예약 (README)
   workflow_dispatch:       # Actions 탭에서 'Run workflow' 로 바로 돌리기
 
 permissions:
