@@ -1,0 +1,199 @@
+PN	1	en
+K	main	sec_main	Key Changes
+K	system	sec_system	System
+K	skill	sec_skill	Skills
+K	card	sec_card	Cards
+K	shop	sec_shop	Shop
+K	mode	sec_mode	Game Modes
+K	ai	sec_ai	AI
+K	map	sec_map	Maps
+K	ui	sec_ui	UI
+K	sound	sec_sound	Sound
+K	bug	sec_bug	Bug Fixes
+K	known	sec_known	Known Issues
+T	current	Current version
+T	hotfix	Hotfix
+V	2	2026.12.03	Hotfix
+I	This hotfix follows right after the December 3 patch. We focused on <b>Pistol and Multishot damage</b>, <b>skill MP costs</b>, and <b>card effects stacking up too easily</b>.
+N	Damage % is based on <b>the total damage of one cast when every hit lands</b>, compared with the December 3 patch using the same stats.
+S	main
+L	music	The <b>default BGM playlist</b> now uses free music tracks (OpenTracks).
+L	w_pistols	<b>Pistols</b>: lower damage for Breakaway Shot, Running Fire and Chain Ricochet (Running Fire −64%, etc.) · range adjusted (shorter for Focused Fire and Chain Ricochet, longer for Spinning Barrage Enchant C and Running Fire).
+L	sk13	Bow <b>Multishot</b> damage −60%.
+L	mp	Adjusted the <b>MP cost</b> of 26 skills.
+L	mp	<b>MP regen stops while you are in the air</b> (Plunging Smash · Falling Star · Leaping Frenzy).
+L	cardc	<b>Damage that keeps ticking on an enemy's body no longer triggers cards' skill-hit effects</b>.
+L	cardc	Cards <b>Discharge · Extra Strike · Vital Point · Vigor · Crush · Accumulation · Chain · Shaman · Supernova</b> adjusted.
+S	system
+G	mp	MP
+E	mp	In-combat MP regen stops while in the air — Plunging Smash · Falling Star · Leaping Frenzy	
+U	While using these skills, the in-combat base MP regen (5/s) does not fill while your body is off the ground.
+U	It fills as usual while you are on the ground and after the skill ends. Regen during the Limit Break buff is unchanged.
+G	card	Card Effects
+E	cardc	Damage that keeps ticking on an enemy's body no longer triggers cards' "skill hit" effects	
+U	This covers card effects that build stacks or charges, or add bonus damage or debuffs, as well as effects that trigger on a critical hit.
+U	Damage, critical hits, life steal and the Limit Break gauge are unchanged.
+U	Before, this damage counted as a skill hit every 0.5s, so a single cast could stack card effects many times.
+U	Affected skills: Twin Cleave Enchant B · Charging Blow Enchant B · Reversal Slash Enchant B · Flash Cut Enchant A · Leaping Frenzy Enchant A · Blade Rampage · Multishot Enchant C · Snipe Enchant A · Flash Strike Enchant C · Reversal Sweep Enchant C
+G	evade	Slow
+E	evade	While slowed, your evade cooldown now increases by only half of the slow value	
+U	Before: a slow of X% increased both your evade cooldown and guard cooldown by +X%.
+U	Now: the guard cooldown still increases by +X% · the evade cooldown increases by only <b>+X/2%</b>.
+U	Example: slow 50% → guard cooldown +50% (unchanged) · evade cooldown +50% → <b>+25%</b>
+U	This applies to every slow, from both cards and skill enchants.
+S	skill
+G	w_greatsword	Greatsword
+E	mp	MP cost	 — Full Moon Cleave 15 → 18 · Whirlwind Rush 21 → 23 · Twin Cleave 19 → 22 · Shattering Onslaught 21 → 25 · Breakthrough Thrust 15 → 21
+E	sk00	Full Moon Cleave	 — attack radius 5.5 m → <b>4.6 m</b> (all versions)
+E	sk01	Whirlwind Rush	 — spinning slash attack radius 4.5 m → <b>4 m</b> (all versions)
+E	sk03	Shattering Onslaught	 — changed the shape of the slash hitboxes (all versions)
+E	sk04	Breakthrough Thrust	 — thrust hitbox width 2.5 m → <b>2 m</b> (all versions)
+G	w_axe	Axe
+E	mp	MP cost	 — Plunging Smash 15 → <b>31</b> · Driving Cleave 19 → 21 · Charging Blow 15 → 20 · Great Whirl 15 → 21
+E	sk06	Plunging Smash	 — longer recovery after landing
+U	Time after landing until you can use your next skill 0.32s → <b>0.73s</b> · until you can cancel it by moving 0.68s → <b>0.90s</b>
+U	Lower jump height, and the maximum distance it chases an enemy 10 m → <b>8 m</b>
+E	sk08	Charging Blow	 — all versions damage −11% (Enchant B quake under the feet −11%) · the damage gained from upgrades was also lowered
+G	w_spear	Spear
+E	mp	MP cost	 — Wedge 19 → 22 · Pinpoint Breach 15 → 17 · Falling Star 15 → <b>27</b>
+E	sk21	Falling Star	 — longer recovery after landing
+U	Time after landing until you can use your next skill 0.22s → <b>0.34s</b> · until you can cancel it by moving 0.36s → <b>0.50s</b>
+U	Lower jump height.
+G	w_fist	Fist
+E	mp	MP cost	 — Flash Strike 15 → 16 · Reversal Sweep 15 → 17
+G	w_daggers	Daggers
+E	mp	MP cost	 — Reversal Slash 19 → 22 · Flash Cut 15 → 16 · Leaping Frenzy 22 → 24 · Pivot Slash 19 → 21
+E	sk26	Blade Rampage	 (special skill)
+U	HP loss while holding 5% → <b>6.5%</b> of max HP per second
+U	MP recovered per hit 5 → <b>3.5</b>
+G	w_bow	Bow
+E	mp	MP cost	 — Forked Arrow 15 → 20 · Arrow Curtain 25 → 26 · Snipe 15 → 18
+E	sk12	Arrow Rain	 — Enchant B damage −33%
+E	sk13	Multishot	 — base · Enchant A · B damage <b>−60%</b> · Enchant C −64% (base · Enchant B blade storm damage −60% · Enchant C arrows that fly in every second −72%)
+E	sk14	Snipe	 — Enchant C ricochets now fly another 12 m after every bounce (before, they vanished after 45 m in total, including the bounces)
+G	w_pistols	Pistols
+E	mp	MP cost	 — Spinning Barrage 24 → 20 · Breakaway Shot 19 → 22 · Running Fire 19 → 18 · Scatter Blast 19 → 22 · Chain Ricochet 19 → 21
+E	sk29	Spinning Barrage	 — Enchant C homing bullet travel distance 10 m → <b>16 m</b> · target search range 10 m → <b>18 m</b>
+E	sk30	Breakaway Shot	 — base · Enchant A damage −39% · Enchant B −50% · Enchant C −17% · the damage gained from upgrades was raised
+E	sk31	Running Fire	 — base · Enchant A · C damage <b>−64%</b> · Enchant B −69%
+U	Bullet travel distance 12 m → <b>15 m</b>
+E	sk32	Scatter Blast	 — base · Enchant A · B damage +3% · Enchant C −20% · the damage gained from upgrades was raised
+U	Enchant C damage when hit inside the original range 2x → <b>1.5x</b>
+U	Fixed the Enchant C hitbox so the multiplier didn't apply at the near side and side edges of the original range. Anywhere inside the original range now takes 1.5x.
+E	sk33	Chain Ricochet	 — base · Enchant A · B damage −18% (including ricochet damage) · Enchant C −49% (ricochet damage +32%) · the damage gained from upgrades was also lowered
+U	Bullet travel distance up to 66 m → <b>16 m</b>
+E	sk34	Focused Fire	 (special skill) — bullet travel distance 12 m → <b>10 m</b>
+S	card
+E	cardc	Discharge	 — max charges 2 → <b>3</b> · damage 4% (ranged 2%) of the target's max HP + 25 × round → <b>2.5% (ranged 1%) + 20 × round</b>
+E	cardc	Extra Strike	 — every 3 hits → every <b>4</b> hits · bonus damage 12.5 × round + 30% ATK → <b>10 × round + 20% ATK</b> · heals 25% → <b>20%</b> of the bonus damage
+E	cardc	Vital Point	 — every 6s → every <b>7s</b>
+E	cardc	Vigor	
+U	Damage 20 × round + 15% ATK + 40% bonus ATK → <b>20 × round + 25% ATK</b>
+U	Heal 20 × round + 15% ATK + 65% bonus ATK → <b>20 × round + 25% ATK</b>
+U	With ranged skills: damage <b>10 × round + 10% ATK</b> (before, the same as melee) · heal 15 × round + 10% ATK + 40% bonus ATK → <b>10 × round + 10% ATK</b>
+E	cardc	Crush	 — rarity Rare → <b>Epic</b> · stats raised: ATK per round 19 → <b>30</b> · penetration 5% → <b>7.5%</b> · DEF 8 → <b>18</b> (effect unchanged)
+E	cardc	Accumulation	 — 5 stacks every 10s (max 20) → <b>1 stack every 5s (max 4)</b> · ATK per stack +1.5 × round → <b>+5 × round</b> · Limit Charge at max stacks +2% → <b>+5%</b>
+E	cardc	Chain	 — stacks needed 2 → <b>3</b> · stack duration 4s → <b>3s</b> · bonus damage 25% ATK + 7.5% of the target's max HP → <b>20% ATK + 3% of the target's max HP</b> · cooldown 5s → <b>6s</b>
+E	cardc	Shaman	 — damaging card effects 2x → <b>1.5x</b>
+E	cardc	Supernova	 — slow 90% → <b>50%</b>
+S	bug
+E	sk31	Running Fire	 — Fixed the distance at which it turns toward an enemy not being shortened only when firing to the right (22.5 m → 16.5 m · now the same as the other directions).
+V	1	2026.12.03	
+I	This is the first balance patch of the open beta. Based on your feedback, we focused on <b>Limit Break turning on nonstop</b>, <b>Daggers' relentless pressure</b>, and <b>ranged placed skills and range</b>.
+N	Damage % is based on <b>the total damage of one cast when every hit lands</b> (compared with the same stats).
+S	main
+L	limit	The Limit Break gauge now fills only from <b>damage that actually gets through to your opponent</b>. Attacks blocked by guard fill it by half, and attacks avoided with evade, Just moves or invincibility don't fill it.
+L	mp	Lower MP regen during the Limit Break buff, and a new <b>in-combat base MP regen</b>.
+L	w_daggers	<b>Daggers</b>: damage lowered across the board, recast effects lowered, and Blade Rampage's life steal becomes <b>MP recovery</b>.
+L	w_greatsword	<b>Greatsword</b> damage raised, the Axe's <b>Great Whirl</b> buffed, <b>Spear</b> damage lowered, and the Bow's <b>Multishot</b> buffed.
+L	w_bow	<b>Bow</b> placed skills last shorter, and <b>Pistols</b> have shorter range.
+L	cardc	Cards <b>Burn · Decay · Crescendo · Onslaught · Still Water</b> toned down.
+L	sk18	Fixed bugs, including <b>Pursuit Spear</b>'s chase getting cut off.
+S	system
+G	limit	Limit Break
+E	limit	Gauge = damage that actually gets through	
+U	Damage reduced by the opponent's defense and attacks avoided with evade, Just moves or invincibility no longer fill the gauge.
+U	Attacks blocked by guard fill it by <b>half</b> of the damage they would have dealt if not blocked (after defense, buffs and debuffs).
+U	The gauge now fills about 25% more for the same damage.
+U	Before, the attacker's gauge filled even when the opponent blocked or dodged, and it filled even faster against higher defense, so in the late game Limit Break was on almost all the time.
+E	mp	MP regen during the buff	 7.5/s → <b>5/s</b>
+U	If you keep casting skills during the buff, your MP will now run down somewhat by the time it ends.
+G	mp	MP
+E	mp	New in-combat base MP regen — 5/s	
+U	It fills even while you use skills.
+U	It does not fill at the moment you cast a skill, while holding or charging a special skill, while guarding, or while evading.
+U	It stacks on top of the existing out-of-combat regen (15/s, starting 0.7 s after you stop acting) → 20/s while out of combat.
+U	During the Limit Break buff, only the buff regen (5/s) applies.
+E	mp	You do not go out of combat while your placed skills are still active	
+U	Applies to: attacks that stay on the ground (Arrow Curtain, Arrow Rain, etc.), placed blade storms, tornadoes and quakes, phantom spears, and more.
+U	The in-combat base regen (5/s) still fills.
+U	Effects that cling to an enemy's body and rocks don't count.
+U	This change reduces the pattern of laying down a zone and fully recovering MP with out-of-combat regen. The same rule applies to every weapon.
+S	skill
+G	w_greatsword	Greatsword
+E	sk00	Full Moon Cleave	 — base · Enchant A damage +10% · Enchant B · C +11%
+E	sk02	Twin Cleave	 — base · Enchant A damage +20% · Enchant B +8% · Enchant C −2%
+E	sk03	Shattering Onslaught	 — base · Enchant A damage +10% · Enchant B −4% · Enchant C −29%
+E	sk04	Breakthrough Thrust	 — Enchant B damage −20%
+G	w_axe	Axe
+E	sk06	Plunging Smash	 — base · Enchant A damage −29% · Enchant B slam +29% (surrounding rock damage −29%) · Enchant C −26%
+E	sk07	Driving Cleave	 — base · Enchant A · B damage −18% · Enchant C −22%
+E	sk08	Charging Blow	 — base · Enchant A · C damage +11% · Enchant B −10% (clinging quake damage −45%)
+E	sk09	Great Whirl	 — base · Enchant A · B damage <b>+50%</b> (Enchant B rock damage −60%) · Enchant C +20%
+E	sk05	Crushing Wheel	 (special skill) — damage +12%
+G	w_spear	Spear
+E	sk17	Wedge	 — base · Enchant A damage −29% · Enchant B · C −49%
+E	sk18	Pursuit Spear	 — when the projectile hits, you now chase the target you hit no matter how far it is (see Bug Fixes below) · Enchant B damage −32% · Enchant C −9%
+E	sk19	Pinpoint Breach	 — base · Enchant A · C damage −25% · Enchant B −47%
+E	sk20	Retreating Sweep	 — base · Enchant A damage +12% · Enchant B −14% · Enchant C +1%
+E	sk21	Falling Star	 — Enchant B damage −16%
+E	sk22	Chain Thrust	 (special skill) — damage −40%
+G	w_fist	Fist
+E	sk36	Flash Strike	 — all versions damage −12%
+E	sk37	Gale Kick	 — base · Enchant A damage +12% · Enchant B +14% · Enchant C −16%
+E	sk38	Reversal Sweep	 — base · Enchant A · C damage −9% · Enchant B −21% · Enchant C flurry damage −39%
+G	w_daggers	Daggers
+E	sk23	Reversal Slash	 — base · Enchant A damage −27% · Enchant B −31% · Enchant C −41%
+E	sk24	Flash Cut	 — base · Enchant B · C damage −37% · Enchant A −58% · Enchant B placed blade storm −53%
+E	sk25	Blade Vortex	 — base · Enchant A · B damage −40% · Enchant C −51%
+E	sk27	Leaping Frenzy	 — base · Enchant B damage −45% · Enchant A −44% · Enchant C −51%
+E	sk28	Pivot Slash	 — all versions damage −50%
+E	sk26	Blade Rampage	 (special skill) — <b>life steal → MP recovery</b>
+U	The HP loss while holding is halved (10% → <b>5%</b> of max HP per second).
+U	You recover <b>5 MP</b> every time a hit lands (landing hits continuously fills your MP in about 1.5 seconds). A hit blocked by guard gives half, and no MP is recovered if the hit is avoided with evade, Just moves or invincibility.
+U	The opening dash no longer passes through the opponent — it <b>stops in front of them</b>.
+U	This makes up the MP you need for sustained pressure now that the damage is lower.
+G	w_bow	Bow
+E	sk11	Arrow Curtain	 — duration 4.2 s → <b>2 s</b> (base · Enchant B · C; Enchant A unchanged) · damage −52% as a result
+E	sk12	Arrow Rain	 — duration 1.65 s → <b>1 s</b> (damage −39%) · Enchant A 3.2 s → <b>2 s</b> (−38%)
+U	The falling arrows now match the new duration.
+E	sk10	Forked Arrow	 — Enchant C damage −25%
+E	sk13	Multishot	 — base · Enchant B damage <b>+67%</b> · Enchant A <b>+162%</b> · Enchant C <b>+91%</b> (base · Enchant B · C blade storm damage +178%)
+E	sk14	Snipe	 — base · Enchant B · C damage −22% · Enchant A −58%
+E	sk16	Seeking Arrows	 — base · Enchant B damage −27% · Enchant A −41% · Enchant C leaf line damage −26%
+E	sk15	Full Moon Arrow	 (special skill) — damage lowered · <b>the main arrow at charge stage 3 becomes a beam that goes through walls</b> (same damage as the old main arrow)
+G	w_pistols	Pistols
+P	Range was shortened so that Pistols are a shorter-range weapon than the Bow, as originally designed.
+E	range	Range	
+U	Running Fire 18 m → <b>12 m</b>
+U	Focused Fire 18 m → <b>12 m</b>
+U	Spinning Barrage Enchant C homing bullets 24 m → <b>10 m</b>
+U	Chain Ricochet target search range 20 m → <b>10 m</b>
+U	The distance at which Running Fire, Focused Fire and Chain Ricochet turn toward an enemy was shortened to match.
+E	sk29	Spinning Barrage	 — all versions damage <b>+51%</b>
+E	sk30	Breakaway Shot	 — base · Enchant A damage −22% · Enchant B −38% · Enchant C −23%
+E	sk31	Running Fire	 — base · Enchant A · C damage −10% · Enchant B −15%
+E	sk32	Scatter Blast	 — Enchant C damage −4%
+E	sk33	Chain Ricochet	 — base · Enchant A · B damage −22% (including ricochet damage) · Enchant C −38% (ricochet damage −46%)
+E	sk34	Focused Fire	 (special skill) — damage <b>−62%</b> · the damage gained from upgrades was also lowered
+S	card
+E	cardc	Burn	 — damage per stack per second 0.75% → <b>0.25%</b> of the target's max HP
+E	cardc	Decay	 — bonus per 100 ATK 0.1% → <b>0.05%</b> of the target's max HP (the base 1% of the target's max HP per second is unchanged)
+E	cardc	Crescendo	 — bonus damage on skill hit 2.5% → <b>1.5%</b> of the target's current HP
+E	cardc	Onslaught	 — bonus damage (round × 0.8)% → <b>(round × 0.5)%</b> of the target's current HP
+E	cardc	Still Water	 — time you must go without taking damage before the shield starts 1s → <b>2s</b> · 2s → <b>3s</b> if your last skill was ranged
+S	bug
+E	sk18	Pursuit Spear	 — Fixed the chase thrust sometimes not triggering even after the projectile hit. It now chases all the way, even if the target was far away or moved away after being hit. It only stops if you cancel it yourself with guard, evade or your next skill, or if you get cancelled by an attack.
+E	w_pistols	Running Fire · Focused Fire	 — Fixed the bullet trail effect stretching far beyond the weapon's range.
+E		Homing projectiles	 — Fixed homing shots chasing an enemy they could never reach, then vanishing at the end of their range as if they had hit. They now only aim at enemies they can reach within their remaining flight distance (Spinning Barrage Enchant C · Multishot Enchant A · Seeking Arrows · Pursuit Spear Enchant B · Running Fire Enchant A).
+E		Supporter list	 — Fixed the supporter list on the world info board not updating (it now refreshes more often).
