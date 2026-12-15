@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # 15 분마다 (UTC) — GitHub 이 예약을 자주 건너뛰어 (12-02 — 이틀에 두 번) 기회를 늘림 · 확실한 깨우기 = 바깥 예약 (README)
   workflow_dispatch:       # Actions 탭에서 'Run workflow' 로 바로 돌리기
+  push:                    # 긴급 파일 · 패치 노트를 올리면 바로 사이트 짓기 (1 ~ 2 분 — 이때는 디스코드 읽기 · 목록 커밋을 건너뛴다)
+    branches: [main]
+    paths:
+      - "site/urgent/**"
+      - "site/patchnotes/**"
 
 permissions:
   contents: write   # 목록 · 주간 기록을 저장소에 커밋 (60 일 동안 커밋이 없으면 GitHub 이 예약 실행을 멈춘다)
@@ -24,12 +29,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build supporters.txt from Discord roles
+        if: github.event_name != 'push'
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
         run: python3 fetch_supporters.py --config config.json --out site/supporters.txt
 
       - name: Commit list (and a weekly mark so the schedule stays on)
+        if: github.event_name != 'push'
         run: |
           date -u +%G-W%V > site/week.txt
           git config user.name "github-actions[bot]"
