@@ -1,3 +1,4 @@
 # Switch Rush urgent file - notices and emergency bans (game repo: AI/WeaponMotion/336)
 # notice <number> [date]   then lines: ko / en / ja / zh / ru <text>
 # ban-skill <name>   ban-card <name>   (lines starting with # are ignored)
+# test 111200
