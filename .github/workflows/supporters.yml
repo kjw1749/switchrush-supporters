@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -49,4 +49,12 @@ jobs:
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # GitHub 이 방금 올린 묶음을 가끔 못 찾는다 (No artifacts named "github-pages" · 12-24) → 아래에서 한 번 더
+
+      - name: Wait before retry
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy_retry          # 이것도 실패하면 작업이 실패 → 메일이 온다
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
